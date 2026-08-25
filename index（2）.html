@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>复星联合妈咪保贝爱常在 · 保障一览</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f7fa;
+    color: #1a1a2e;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 480px; margin: 0 auto; padding: 0 16px 40px; }
+
+  /* 顶部标题 */
+  .header {
+    background: linear-gradient(135deg, #1B5E4B 0%, #2E8B7B 100%);
+    border-radius: 0 0 24px 24px;
+    padding: 32px 20px 28px;
+    text-align: center;
+    color: white;
+    margin: 0 -16px 20px;
+    box-shadow: 0 4px 20px rgba(27,94,75,0.2);
+  }
+  .header h1 { font-size: 22px; font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; }
+  .header p { font-size: 13px; opacity: 0.85; }
+
+  /* 测算信息 */
+  .info-bar {
+    background: white;
+    border-radius: 16px;
+    padding: 18px 14px;
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+  .info-item { text-align: center; }
+  .info-item .label { font-size: 11px; color: #8e8e93; margin-bottom: 2px; }
+  .info-item .value { font-size: 15px; font-weight: 700; color: #1B5E4B; }
+  .info-item .value.small { font-size: 13px; }
+
+  /* 分区标题 */
+  .section-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 0;
+    margin: 24px 0 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+    border-radius: 12px;
+    letter-spacing: 2px;
+  }
+  .section-title.core { background: linear-gradient(90deg, #1B5E4B, #2E8B7B); }
+  .section-title.child { background: linear-gradient(90deg, #E86A33, #F5A623); }
+  .section-title.cancer { background: linear-gradient(90deg, #E53935, #EF5350); }
+  .section-title.multi { background: linear-gradient(90deg, #2E8B7B, #4DB6AC); }
+
+  /* 卡片 */
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 16px; bottom: 16px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+  }
+  .card.accent::before { background: #E86A33; }
+  .card.green::before { background: #2E8B7B; }
+  .card.orange::before { background: #F5A623; }
+  .card.purple::before { background: #7E57C2; }
+  .card.blue::before { background: #42A5F5; }
+  .card.pink::before { background: #EC407A; }
+  .card.red::before { background: #E53935; }
+  .card.gray::before { background: #78909C; }
+  .card.teal::before { background: #66BB6A; }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .card-header h3 { font-size: 16px; font-weight: 700; }
+  .card-header .badge {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 20px;
+    background: #f0f4f3;
+  }
+  .badge-accent { color: #E86A33; }
+  .badge-green { color: #2E8B7B; }
+  .badge-orange { color: #F5A623; }
+  .badge-purple { color: #7E57C2; }
+  .badge-blue { color: #42A5F5; }
+  .badge-pink { color: #EC407A; }
+  .badge-red { color: #E53935; }
+
+  .card-body { font-size: 13px; color: #4a4a4e; }
+  .card-body .line { margin-bottom: 6px; }
+  .card-body .highlight {
+    display: inline-block;
+    background: #E8F5E9;
+    color: #1B5E20;
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-top: 4px;
+    font-size: 12px;
+  }
+  .card-body .highlight-orange {
+    background: #FFF3E0;
+    color: #E65100;
+  }
+  .card-body .highlight-purple {
+    background: #EDE7F6;
+    color: #4527A0;
+  }
+  .card-body .highlight-red {
+    background: #FFEBEE;
+    color: #C62828;
+  }
+  .card-body .highlight-yellow {
+    background: #FFF8E1;
+    color: #F57F17;
+  }
+  .card-body .sub {
+    font-size: 12px;
+    color: #8e8e93;
+    margin-top: 6px;
+    line-height: 1.7;
+  }
+
+  /* 双列 */
+  .row { display: flex; gap: 10px; }
+  .row .card { flex: 1; margin-bottom: 0; }
+
+  /* 步骤列表 */
+  .step-list { margin-top: 8px; }
+  .step-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+  .step-item.red { background: #FFEBEE; }
+  .step-item.yellow { background: #FFF8E1; }
+  .step-item .step-text { color: #4a4a4e; flex: 1; }
+  .step-item .step-val { color: #C62828; font-weight: 700; white-space: nowrap; margin-left: 8px; }
+
+  /* 底部提示 */
+  .footer-tip {
+    background: #FFFDE7;
+    border: 1px solid #FBC02D;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    margin-top: 20px;
+  }
+  .footer-tip .tip-title { color: #F57F17; font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .footer-tip .tip-text { color: #8e8e93; font-size: 12px; }
+
+  /* 金额强调 */
+  .money { font-weight: 700; }
+  .money-green { color: #1B5E4B; }
+  .money-red { color: #C62828; }
+  .money-purple { color: #7E57C2; }
+  .money-orange { color: #E65100; }
+</style>
+<base target="_blank">
+</head>
+<body>
+<div class="container">
+
+  <!-- 顶部 -->
+  <div class="header">
+    <h1>复星联合妈咪保贝爱常在</h1>
+    <p>少儿重大疾病保险（B款）（互联网）</p>
+  </div>
+
+  <!-- 测算信息 -->
+  <div class="info-bar">
+    <div class="info-item">
+      <div class="label">测算保额</div>
+      <div class="value">50万</div>
+    </div>
+    <div class="info-item">
+      <div class="label">投保年龄</div>
+      <div class="value">0岁</div>
+    </div>
+    <div class="info-item">
+      <div class="label">缴费期限</div>
+      <div class="value small">29年<br>20年</div>
+    </div>
+    <div class="info-item">
+      <div class="label">年缴保费</div>
+      <div class="value small">¥8,240<br>¥11,239</div>
+    </div>
+  </div>
+
+  <!-- 核心保障 -->
+  <div class="section-title core">★ 核心保障责任 ★</div>
+
+  <div class="card accent">
+    <div class="card-header">
+      <h3>重大疾病保险金</h3>
+      <span class="badge badge-accent">135种</span>
+    </div>
+    <div class="card-body">
+      <div class="line">基础赔付：<span class="money money-green">100% × 保额</span></div>
+      <div class="line">疾病关爱金（60岁前）：<span class="money money-green">额外 +100% 保额</span></div>
+      <div class="highlight">60岁前最高可赔付 200% 保额（即 100 万元）</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="card green">
+      <div class="card-header">
+        <h3>中症保险金</h3>
+        <span class="badge badge-green">30种</span>
+      </div>
+      <div class="card-body">
+        <div class="line">基础赔付：<span class="money money-green">60% × 保额</span></div>
+        <div class="line">疾病关爱金（60岁前）：<span class="money money-green">额外 +30% 保额</span></div>
+        <div class="sub">与轻症累计共6次</div>
+      </div>
+    </div>
+    <div class="card orange">
+      <div class="card-header">
+        <h3>轻症保险金</h3>
+        <span class="badge badge-orange">50种</span>
+      </div>
+      <div class="card-body">
+        <div class="line">基础赔付：<span class="money money-green">30% × 保额</span></div>
+        <div class="line">疾病关爱金（60岁前）：<span class="money money-green">额外 +10% 保额</span></div>
+        <div class="sub">与中症累计共6次</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card green">
+    <div class="card-header">
+      <h3>被保险人保费豁免</h3>
+    </div>
+    <div class="card-body">
+      <div class="line">确诊轻症 / 中症 / 重症后，后续保费无需再缴，保障继续有效</div>
+    </div>
+  </div>
+
+  <!-- 少儿特色 -->
+  <div class="section-title child">★ 少儿特色保障 ★</div>
+
+  <div class="card accent">
+    <div class="card-header">
+      <h3>少儿特定疾病保险金</h3>
+      <span class="badge badge-accent">20种</span>
+    </div>
+    <div class="card-body">
+      <div class="line">额外赔付：<span class="money money-orange">130% × 保额</span>（叠加重疾基础赔付）</div>
+      <div class="highlight highlight-orange">合计最高赔付：100% + 130% = 230% 保额（115万）</div>
+      <div class="sub">涵盖：白血病、淋巴瘤、神经母细胞瘤、肾母细胞瘤、严重Ⅰ型糖尿病、重型再障、严重哮喘、严重脑损伤、脑恶性肿瘤等20种</div>
+    </div>
+  </div>
+
+  <div class="card purple">
+    <div class="card-header">
+      <h3>少儿罕见疾病保险金</h3>
+      <span class="badge badge-purple">20种</span>
+    </div>
+    <div class="card-body">
+      <div class="line">额外赔付：<span class="money money-purple">200% × 保额</span>（叠加重疾基础赔付）</div>
+      <div class="highlight highlight-purple">合计最高赔付：100% + 200% = 300% 保额（150万）</div>
+      <div class="sub">涵盖：肺淋巴管肌瘤病、肾上腺脑白质营养不良、婴儿进行性脊肌萎缩症、严重多发性硬化、严重脊髓小脑变性症等20种</div>
+    </div>
+  </div>
+
+  <div class="card green">
+    <div class="card-header">
+      <h3>少儿特定疾病移植治疗额外给付</h3>
+    </div>
+    <div class="card-body">
+      <div class="line">18周岁前，白血病/淋巴瘤/神经母细胞瘤/肾母细胞瘤/脑恶性肿瘤</div>
+      <div class="line">额外赔付：<span class="money money-green">80% × 保额（40万）</span></div>
+      <div class="line">白血病第二次移植（18岁前）：再赔付 <span class="money money-green">80% × 保额（40万）</span></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="card blue">
+      <div class="card-header">
+        <h3>少儿重度孤独症关爱</h3>
+      </div>
+      <div class="card-body">
+        <div class="line">投保时0-1岁</div>
+        <div class="line">3-7岁确诊：<span class="money money-green">30% × 保额</span></div>
+        <div class="sub">（15万元）</div>
+      </div>
+    </div>
+    <div class="card pink">
+      <div class="card-header">
+        <h3>少儿严重抑郁症</h3>
+      </div>
+      <div class="card-body">
+        <div class="line">18周岁前确诊，730天内</div>
+        <div class="line">精神病专科住院>30天</div>
+        <div class="line">赔付：<span class="money money-green">10% × 保额（5万）</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 恶性肿瘤 -->
+  <div class="section-title cancer">★ 恶性肿瘤专项保障 ★</div>
+
+  <div class="card red">
+    <div class="card-header">
+      <h3>恶性肿瘤额外保险金</h3>
+    </div>
+    <div class="card-body">
+      <div class="line">已赔付恶性肿瘤轻度，再确诊恶性肿瘤重度</div>
+      <div class="line">额外再赔付：<span class="money money-red">100% × 保额（50万）</span></div>
+    </div>
+  </div>
+
+  <div class="card red">
+    <div class="card-header">
+      <h3>恶性肿瘤多次赔付保险金</h3>
+      <span class="badge badge-red">最多3次</span>
+    </div>
+    <div class="card-body">
+      <div class="step-list">
+        <div class="step-item red">
+          <span class="step-text">首次重疾=恶性肿瘤，间隔365天，再次确诊</span>
+          <span class="step-val">40%（20万）</span>
+        </div>
+        <div class="step-item red">
+          <span class="step-text">首次重疾=非恶性肿瘤，间隔180天，确诊恶性肿瘤</span>
+          <span class="step-val">40%（20万）</span>
+        </div>
+        <div class="step-item yellow">
+          <span class="step-text">第二次恶性肿瘤，间隔365天，再次确诊</span>
+          <span class="step-val">50%（25万）</span>
+        </div>
+        <div class="step-item yellow">
+          <span class="step-text">第三次恶性肿瘤，间隔365天，再次确诊</span>
+          <span class="step-val">30%（15万）</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 多次赔付 -->
+  <div class="section-title multi">★ 多次赔付 & 其他保障 ★</div>
+
+  <div class="card green">
+    <div class="card-header">
+      <h3>多次重大疾病保险金</h3>
+      <span class="badge badge-green">最多4次</span>
+    </div>
+    <div class="card-body">
+      <div class="step-list">
+        <div class="step-item" style="background:#f5f7fa;">
+          <span class="step-text">第1次重疾：间隔365天，赔付 100% 保额（基础，50万）</span>
+        </div>
+        <div class="step-item" style="background:#E8F5E9;">
+          <span class="step-text">第2次重疾：间隔365天，赔付 <span class="money money-green">120% 保额（60万）</span></span>
+        </div>
+        <div class="step-item" style="background:#E8F5E9;">
+          <span class="step-text">第3次重疾：间隔365天，赔付 <span class="money money-green">140% 保额（70万）</span></span>
+        </div>
+        <div class="step-item" style="background:#E8F5E9;">
+          <span class="step-text">第4次重疾：间隔365天，赔付 <span class="money money-green">160% 保额（80万）</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="card gray">
+      <div class="card-header">
+        <h3>身故/全残保险金</h3>
+      </div>
+      <div class="card-body">
+        <div class="line">18岁前：100% × 累计保费</div>
+        <div class="line">18岁后：100% × 保额（50万）</div>
+      </div>
+    </div>
+    <div class="card gray">
+      <div class="card-header">
+        <h3>疾病终末期保险金</h3>
+      </div>
+      <div class="card-body">
+        <div class="line">18岁前：100% × 累计保费</div>
+        <div class="line">18岁后：100% × 保额（50万）</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card teal">
+    <div class="card-header">
+      <h3>特定药品费用医疗保险金</h3>
+    </div>
+    <div class="card-body">
+      <div class="line">25岁前患白血病，符合药品清单可报销</div>
+      <div class="highlight">总报销额度400万（每年最高200万）</div>
+    </div>
+  </div>
+
+  <!-- 底部提示 -->
+  <div class="footer-tip">
+    <div class="tip-title">⚠ 温馨提示</div>
+    <div class="tip-text">以上整理仅供参考，具体保障内容以保险合同条款为准</div>
+  </div>
+
+</div>
+</body>
+</html>
